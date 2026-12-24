@@ -14,7 +14,7 @@
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <link href="./assets/css/style.css?v=106" rel="stylesheet">
+  <link href="./assets/css/style.css?v=107" rel="stylesheet">
 </head>
 <body onclick="hideContextMenu()">
 
@@ -59,7 +59,7 @@
         <h5 class="m-0 fw-bold text-white d-flex align-items-center justify-content-center">
           <i class="fa-solid fa-screwdriver-wrench text-warning me-2"></i>
           <span>ME MANAGER</span>
-          <span class="badge bg-secondary ms-2" style="font-size: .55rem; padding: .15em .3em;" title="Phiên bản phát hành cuối">v106</span>
+          <span class="badge bg-secondary ms-2" style="font-size: .55rem; padding: .15em .3em;" title="Phiên bản phát hành cuối">v107</span>
         </h5>
       </div>
       <div class="nav flex-column mt-3">
@@ -325,8 +325,8 @@
               <button id="btnRepairLogAdd" class="btn btn-primary btn-sm fw-bold" onclick="openRepairLogModal('ADD')"><i class="fa-solid fa-plus me-1"></i>Tạo nhật ký sửa chữa</button>
             </div>
           </div>
-          <div class="card border-0 shadow-sm">
-            <div class="table-responsive table-container">
+          <div class="card border-0 shadow-sm repair-log-table-card">
+            <div class="table-responsive table-container repair-log-table-container">
               <table class="table table-custom table-hover align-middle mb-0" id="tblYeuCauTH">
                 <thead class="table-light"><tr><th class="text-center">Thao tác</th><th>ID TH</th><th>Từ giờ</th><th>Đến giờ</th><th>Loại công việc</th><th>Công việc thực hiện</th><th>Máy móc/thiết bị</th><th>Mã yêu cầu</th><th>Hình ảnh thực hiện</th><th>Người thực hiện</th><th>Trạng thái</th></tr></thead>
                 <tbody id="tblYeuCauTHBody"></tbody>

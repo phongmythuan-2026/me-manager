@@ -2492,3 +2492,18 @@ table.table.table-hover tbody tr:hover > * {
     grid-column: 1 / -1;
   }
 }
+
+@media (min-width: 992px) {
+  #tab-yeucauth .repair-log-table-card {
+    display: flex;
+    min-height: calc(100vh - 100px);
+    min-height: calc(100dvh - 100px);
+    flex-direction: column;
+  }
+  #tab-yeucauth .repair-log-table-container {
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 auto;
+    overflow: auto;
+  }
+}

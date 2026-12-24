@@ -3318,13 +3318,39 @@
     renderRepairLogTable();
   }
 
+  function resetRepairLogPagingAndRender() {
+    currentPageRepairLog = 1;
+    renderRepairLogTable();
+  }
+
+  function getFilteredRepairLogRows() {
+    var search = (document.getElementById('filterRepairLogSearch')?.value || '').trim().toLowerCase();
+    var logs = (appData.yeuCauTH || []).slice();
+    if (!search) return logs;
+    return logs.filter(function(item) {
+      return [
+        getRepairLogId(item),
+        item['Từ giờ'],
+        item['Đến giờ'],
+        formatLoaiYCDisplay(item['Loại công việc']),
+        item['Công việc thực hiện'],
+        item['Máy móc/thiết bị'],
+        item['Mã yêu cầu'],
+        formatUserDisplay(item['Người thực hiện']),
+        item['Trạng thái']
+      ].some(function(value) {
+        return String(value || '').toLowerCase().indexOf(search) !== -1;
+      });
+    });
+  }
+
   function renderRepairLogTable() {
     var body = document.getElementById('tblYeuCauTHBody');
     if (!body) return;
     var createLogButton = document.getElementById('btnRepairLogAdd');
     if (createLogButton) createLogButton.classList.toggle('d-none', !can('REPAIR_LOG_MANAGE'));
     body.innerHTML = '';
-    var logs = (appData.yeuCauTH || []).slice().sort(function(a, b) {
+    var logs = getFilteredRepairLogRows().sort(function(a, b) {
       return Number(getRepairLogId(b)) - Number(getRepairLogId(a));
     });
     var totalItems = logs.length;
@@ -3334,7 +3360,8 @@
     var endIndex = Math.min(startIndex + pageSizeRepairLog, totalItems);
     var pageLogs = logs.slice(startIndex, endIndex);
     if (!pageLogs.length) {
-      body.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-3">Chưa có nhật ký sửa chữa.</td></tr>';
+      var search = (document.getElementById('filterRepairLogSearch')?.value || '').trim();
+      body.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-3">' + (search ? 'Không có nhật ký sửa chữa phù hợp.' : 'Chưa có nhật ký sửa chữa.') + '</td></tr>';
     } else {
     pageLogs.forEach(function(item) {
       var id = String(getRepairLogId(item));

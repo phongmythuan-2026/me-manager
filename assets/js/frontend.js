@@ -96,6 +96,8 @@
 
   var currentPageYC = 1;
   var pageSizeYC = 20;
+  var currentPageRepairLog = 1;
+  var pageSizeRepairLog = 20;
   var repairMaterialRows = [];
   var editingRepairMaterialIndex = null;
   var repairMaterialDraft = null;
@@ -3310,6 +3312,12 @@
     });
   }
 
+  function changePageSizeRepairLog(value) {
+    pageSizeRepairLog = normalizePageSize(value);
+    currentPageRepairLog = 1;
+    renderRepairLogTable();
+  }
+
   function renderRepairLogTable() {
     var body = document.getElementById('tblYeuCauTHBody');
     if (!body) return;
@@ -3319,11 +3327,16 @@
     var logs = (appData.yeuCauTH || []).slice().sort(function(a, b) {
       return Number(getRepairLogId(b)) - Number(getRepairLogId(a));
     });
-    if (!logs.length) {
+    var totalItems = logs.length;
+    var totalPages = Math.ceil(totalItems / pageSizeRepairLog) || 1;
+    if (currentPageRepairLog > totalPages) currentPageRepairLog = totalPages;
+    var startIndex = (currentPageRepairLog - 1) * pageSizeRepairLog;
+    var endIndex = Math.min(startIndex + pageSizeRepairLog, totalItems);
+    var pageLogs = logs.slice(startIndex, endIndex);
+    if (!pageLogs.length) {
       body.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-3">Chưa có nhật ký sửa chữa.</td></tr>';
-      return;
-    }
-    logs.forEach(function(item) {
+    } else {
+    pageLogs.forEach(function(item) {
       var id = String(getRepairLogId(item));
       var status = String(item['Trạng thái'] || 'Đang thực hiện');
       var row = document.createElement('tr');
@@ -3370,6 +3383,13 @@
         row.appendChild(cell);
       });
       body.appendChild(row);
+    });
+    }
+    var pageInfo = document.getElementById('pageInfoRepairLog');
+    if (pageInfo) pageInfo.textContent = totalItems ? (startIndex + 1) + ' - ' + endIndex + ' trong ' + totalItems : '0 trong 0';
+    renderPaginationControls('paginationControlsRepairLog', currentPageRepairLog, totalPages, function(page) {
+      currentPageRepairLog = page;
+      renderRepairLogTable();
     });
     applyMobileTableLabels('tblYeuCauTH');
     applyTableCellEllipsis('tblYeuCauTH');

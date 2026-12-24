@@ -327,6 +327,17 @@
                 <tbody id="tblYeuCauTHBody"></tbody>
               </table>
             </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="small text-muted" id="pageInfoRepairLog">0 trong 0</span>
+                <select class="form-select form-select-sm" style="width: 80px;" onchange="changePageSizeRepairLog(this.value)" aria-label="Số nhật ký sửa chữa mỗi trang">
+                  <option value="20">20</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+              <div class="btn-group btn-group-sm" id="paginationControlsRepairLog"></div>
+            </div>
           </div>
         </div>
 
